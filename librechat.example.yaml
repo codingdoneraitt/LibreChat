@@ -518,6 +518,40 @@ endpoints:
 #       preset:
 #         endpoint: "openAI"
 #         model: "gpt-4o-mini"
+#
+#     # Example 6: ModelSpec with Artifacts enabled
+#     - name: "coding-assistant-with-artifacts"
+#       label: "Coding Assistant (Artifacts)"
+#       description: "Coding assistant with artifacts UI for interactive code generation"
+#       fileSearch: true    # Enable file search capability
+#       artifacts: "default"  # Enable artifacts with default mode
+#       # Artifacts modes:
+#       # - "default" or "DEFAULT": Standard artifacts with default prompt
+#       # - "shadcnui" or "SHADCNUI": Includes shadcn/ui component library for React components
+#       # - "custom" or "CUSTOM": Custom prompt mode (no default artifact instructions added)
+#       # - Empty string or omitted: Artifacts disabled
+#       preset:
+#         endpoint: "anthropic"
+#         model: "claude-sonnet-4"
+#         tools: ['file_search']  # Also enable file_search in preset tools
+#         instructions: "You are an expert coding assistant..."
+#         temperature: 0.3
+#
+#     # Example 7: Using all capability flags together
+#     - name: "full-featured-agent"
+#       label: "Full Featured Agent"
+#       description: "Agent with all capabilities enabled"
+#       fileSearch: true      # Enable file search (RAG)
+#       webSearch: true       # Enable web search (requires webSearch config)
+#       executeCode: true     # Enable code execution
+#       artifacts: "shadcnui" # Enable artifacts with shadcn/ui support
+#       mcpServers:           # MCP tool integrations
+#         - "my-custom-mcp-server"
+#       preset:
+#         endpoint: "openAI"
+#         model: "gpt-4o"
+#         tools: ['file_search', 'web_search', 'execute_code']  # Match capabilities in preset
+#         temperature: 0.7
 
 # fileConfig:
 #   endpoints:

@@ -206,6 +206,8 @@ const loadAddedAgent = async ({ req, conversation, primaryAgent }) => {
 
   if (ephemeralAgent?.artifacts != null && ephemeralAgent.artifacts) {
     result.artifacts = ephemeralAgent.artifacts;
+  } else if (modelSpec?.artifacts != null && modelSpec.artifacts) {
+    result.artifacts = modelSpec.artifacts;
   }
 
   return result;

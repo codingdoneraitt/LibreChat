@@ -35,6 +35,14 @@ export type TModelSpec = {
   webSearch?: boolean;
   fileSearch?: boolean;
   executeCode?: boolean;
+  /**
+   * Optional artifacts mode for code generation UI.
+   * - 'DEFAULT': Standard artifacts with default prompt
+   * - 'SHADCNUI': Includes shadcn/ui component library
+   * - 'CUSTOM': Custom prompt mode (no default artifact instructions)
+   * - Empty string or omitted: Artifacts disabled
+   */
+  artifacts?: string;
   mcpServers?: string[];
 };
 
@@ -54,6 +62,7 @@ export const tModelSpecSchema = z.object({
   webSearch: z.boolean().optional(),
   fileSearch: z.boolean().optional(),
   executeCode: z.boolean().optional(),
+  artifacts: z.string().optional(),
   mcpServers: z.array(z.string()).optional(),
 });
 

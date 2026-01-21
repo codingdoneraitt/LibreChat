@@ -179,6 +179,8 @@ const loadEphemeralAgent = async ({ req, spec, endpoint, model_parameters: _m })
 
   if (ephemeralAgent?.artifacts != null && ephemeralAgent.artifacts) {
     result.artifacts = ephemeralAgent.artifacts;
+  } else if (modelSpec?.artifacts != null && modelSpec.artifacts) {
+    result.artifacts = modelSpec.artifacts;
   }
   return result;
 };
